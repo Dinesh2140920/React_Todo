@@ -1,24 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
 
+import { useEffect, useState } from 'react';
+import './App.css';
+import TaskColumns from './TaskColumns';
+import TaskForm from './TaskForm';
+
+const oldTasks= localStorage.getItem('tasks')
 function App() {
+
+
+
+  const [task, setTasks]= useState(oldTasks ? JSON.parse(oldTasks) : []);
+
+  const handleDelete= (taskIndex)=>{
+     const delTask = task.filter((item, index)=> index !== taskIndex);
+     setTasks(delTask);
+  }
+  console.log(task);
+
+  useEffect(()=>{
+     localStorage.setItem('tasks', JSON.stringify(task));
+  },[task])
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+  <>
+  <div>
+    <TaskForm setTasks={setTasks}/>
+    <div className='app_main'>
+    <TaskColumns section='To do' task={task} handleDelete={handleDelete}/>
+    <TaskColumns section='Doing' task={task} handleDelete={handleDelete}/>
+    <TaskColumns section='Done' task={task} handleDelete={handleDelete}/>
     </div>
+    
+  </div>
+  </>
   );
 }
 
